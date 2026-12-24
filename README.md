@@ -1,7 +1,7 @@
 # EffectTest
 
 Claude Code 활용을 공부하며 만든 Godot 4.7 이펙트 모음입니다.
-모닥불, 물, 회오리, 포털, 방어막을 셰이더와 GDScript로 구현하고, 각 기법을 다시 만들 수 있게 문서로 정리했습니다.
+모닥불, 물, 강, 회오리, 포털, 방어막, 깃발, 오로라, 메아리 탐지를 셰이더와 GDScript로 구현하고, 각 기법을 다시 만들 수 있게 문서로 정리했습니다.
 
 | 픽셀 렌더 | 모닥불 |
 |---|---|
@@ -10,6 +10,10 @@ Claude Code 활용을 공부하며 만든 Godot 4.7 이펙트 모음입니다.
 | ![섬 주변의 만화풍 물](docs/screenshots/water.png) | ![들판의 회오리와 파편](docs/screenshots/tornado.png) |
 | **포털** | **방어막** |
 | ![유적 사이의 보라색 포털](docs/screenshots/portal.png) | ![포탄을 튕겨 내는 육각 무늬 방어막](docs/screenshots/shield.png) |
+| **강** | **깃발** |
+| ![잎이 떠내려가는 굽이치는 강](docs/screenshots/river.png) | ![기둥에 매달려 흔들리는 붉은 깃발](docs/screenshots/flag.png) |
+| **오로라** | **메아리 탐지** |
+| ![설원 위에 커튼처럼 걸린 초록·보라 오로라](docs/screenshots/aurora.png) | ![파면이 닿아 밝아진 대상과 둘레에 퍼지는 파문](docs/screenshots/echo.png) |
 
 ## 구현한 이펙트
 
@@ -18,9 +22,13 @@ Claude Code 활용을 공부하며 만든 Godot 4.7 이펙트 모음입니다.
 | `main.tscn` | 저해상도로 그려 6배 확대, 3단 툰 셰이딩, 깊이·법선 외곽선, 픽셀 떨림 없는 카메라 이동 | [PIXEL_RENDER](docs/PIXEL_RENDER.md) |
 | `fire.tscn` | 원 스프라이트 입자를 더해서 만든 2D 불을 3D 모델 위에 합성 | [FIRE_SCENE](docs/FIRE_SCENE.md) |
 | `water.tscn` | 텍스처 없이 셰이더 하나로 그린 섬, 4단 물 색, 거품, 흐름(SDF·보로노이·플로우맵) | [WATER_SCENE](docs/WATER_SCENE.md) |
+| `river.tscn` | 강줄기 곡선에서 칸마다 구운 흐름, 번갈아 섞는 두 겹의 물결, 바위 뒤 거품 꼬리, 같은 흐름을 타는 잎 | [RIVER_SCENE](docs/RIVER_SCENE.md) |
 | `tornado.tscn` | 원기둥 메시를 셰이더로 벌리고 휘어 만든 회오리, 궤도를 도는 파편 | [TORNADO_SCENE](docs/TORNADO_SCENE.md) |
 | `portal.tscn` | 빛 고리·소용돌이·불꽃 혀를 겹친 원판, 빨려드는 입자 | [PORTAL_SCENE](docs/PORTAL_SCENE.md) |
 | `shield.tscn` | 가장자리 빛, 육각 무늬, 맞은 자리에서 퍼지는 구면 물결 | [SHIELD_SCENE](docs/SHIELD_SCENE.md) |
+| `flag.tscn` | 점 격자로 나눈 천, 기둥 쪽 줄 고정, 시점이 어긋난 바람, 이웃 점 간격 맞추기 | [FLAG_SCENE](docs/FLAG_SCENE.md) |
+| `aurora.tscn` | 여러 물결로 접은 긴 띠, 겹치면 밝아지는 가산 합성, 높이별 색과 밝은 밑단, 흐르는 세로줄 | [AURORA_SCENE](docs/AURORA_SCENE.md) |
+| `echo.tscn` | 거리로 계산한 접촉 시각, 툰 재질 위에 덧씌운 파면과 잔광, 대상 둘레에 잠깐 퍼지는 파문 | [ECHO_SCENE](docs/ECHO_SCENE.md) |
 
 ## Claude Code를 활용한 방식
 
@@ -56,7 +64,7 @@ godot --path . --windowed --resolution 1920x1080 res://assets/scenes/fire.tscn -
 
 기본 씬은 전체 화면으로 열립니다.
 
-**조작** (물 씬 제외): 좌클릭 드래그로 이동, 우클릭 드래그로 회전, 휠로 확대·축소(픽셀 렌더 씬 제외)
+**조작** (물·강 씬 제외): 좌클릭 드래그로 이동, 우클릭 드래그로 회전, 휠로 확대·축소(픽셀 렌더 씬 제외)
 
 ## 폴더
 

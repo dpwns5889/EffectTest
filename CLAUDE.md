@@ -4,7 +4,7 @@ Godot 4.7(GDScript, Forward+) 이펙트 모음. 씬 하나가 이펙트 하나�
 
 ## 구조
 - 이펙트 하나는 `assets/scenes/<이름>.tscn`, `assets/scripts/<이름>.gd`, 필요하면 `assets/shaders/<이름>.gdshader`, 문서 `docs/<이름>_SCENE.md`로 이룬다. 등대 씬만 `main.tscn`과 `docs/PIXEL_RENDER.md`를 쓴다.
-- `toon.gdshader`와 `pixel_edges.gdshader`는 물을 뺀 모든 씬이 함께 쓴다. 고치면 그 씬들을 모두 캡처해 확인한다.
+- `toon.gdshader`와 `pixel_edges.gdshader`는 물과 강을 뺀 모든 씬이 함께 쓴다. 고치면 그 씬들을 모두 캡처해 확인한다.
 - 씬은 서로 독립이다. 공용 오토로드나 기반 클래스를 만들지 않는다.
 
 ## 작업 순서

@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/scripts/aurora.gd" id="1_aurora"]
+[ext_resource type="Shader" path="res://assets/shaders/pixel_edges.gdshader" id="2_edges"]
+[ext_resource type="Shader" path="res://assets/shaders/toon.gdshader" id="3_toon"]
+[ext_resource type="Shader" path="res://assets/shaders/aurora.gdshader" id="4_aurora"]
+
+[sub_resource type="Environment" id="Env_night"]
+background_mode = 1
+background_color = Color(0.02, 0.035, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.4, 0.6, 1)
+ambient_light_energy = 0.3
+
+[sub_resource type="ShaderMaterial" id="Mat_edges"]
+render_priority = 0
+shader = ExtResource("2_edges")
+shader_parameter/depth_threshold = 3.0
+
+[sub_resource type="QuadMesh" id="Mesh_post"]
+material = SubResource("Mat_edges")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="Mat_aurora"]
+render_priority = 1
+shader = ExtResource("4_aurora")
+
+[sub_resource type="PlaneMesh" id="Mesh_aurora"]
+material = SubResource("Mat_aurora")
+size = Vector2(130, 26)
+subdivide_width = 519
+orientation = 2
+
+[sub_resource type="ShaderMaterial" id="Mat_snow"]
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.6, 0.7, 0.8, 1)
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_snow")
+size = Vector2(200, 200)
+
+[sub_resource type="ShaderMaterial" id="Mat_rock"]
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.2, 0.26, 0.38, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_hill"]
+material = SubResource("Mat_rock")
+top_radius = 0.0
+bottom_radius = 10.0
+height = 7.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_pine"]
+shader = ExtResource("3_toon")
+shader_parameter/albedo = Color(0.12, 0.25, 0.22, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_pine"]
+material = SubResource("Mat_pine")
+top_radius = 0.0
+bottom_radius = 0.9
+height = 3.6
+radial_segments = 7
+rings = 1
+
+[node name="AuroraScene" type="Node"]
+script = ExtResource("1_aurora")
+
+[node name="Container" type="SubViewportContainer" parent="."]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+stretch = true
+stretch_shrink = 6
+
+[node name="SubViewport" type="SubViewport" parent="Container"]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Container/SubViewport"]
+environment = SubResource("Env_night")
+
+[node name="Camera3D" type="Camera3D" parent="Container/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.966, -0.259, 0, 0.259, 0.966, 0, 1.34, 17.39)
+fov = 50.0
+
+[node name="PostQuad" type="MeshInstance3D" parent="Container/SubViewport/Camera3D"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("Mesh_post")
+
+[node name="AuroraLight" type="DirectionalLight3D" parent="Container/SubViewport"]
+transform = Transform3D(-1, 0, 0, 0, 0.8, 0.6, 0, 0.6, -0.8, 0, 8, 0)
+light_color = Color(0.4, 1, 0.65, 1)
+light_energy = 0.18
+
+[node name="Aurora" type="MeshInstance3D" parent="Container/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, -38)
+cast_shadow = 0
+extra_cull_margin = 12.0
+mesh = SubResource("Mesh_aurora")
+
+[node name="World" type="Node3D" parent="Container/SubViewport"]
+
+[node name="Ground" type="MeshInstance3D" parent="Container/SubViewport/World"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Hill1" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -34, 3.85, -22)
+mesh = SubResource("Mesh_hill")
+
+[node name="Hill2" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -17, 2.8, -26)
+mesh = SubResource("Mesh_hill")
+
+[node name="Hill3" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2, 2.1, -28)
+mesh = SubResource("Mesh_hill")
+
+[node name="Hill4" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 14, 3.15, -26)
+mesh = SubResource("Mesh_hill")
+
+[node name="Hill5" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 33, 4.2, -22)
+mesh = SubResource("Mesh_hill")
+
+[node name="Pine1" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -11, 1.98, 2)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine2" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -9, 1.44, -1)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine3" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -13.5, 2.34, -3)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine4" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -6, 1.62, -7)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine5" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 8, 1.44, -6)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine6" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 10.5, 2.16, 1)
+mesh = SubResource("Mesh_pine")
+
+[node name="Pine7" type="MeshInstance3D" parent="Container/SubViewport/World"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 12.5, 1.62, -3)
+mesh = SubResource("Mesh_pine")
