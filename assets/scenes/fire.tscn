@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/scripts/fire.gd" id="1_fire"]
+[ext_resource type="PackedScene" path="res://assets/models/campfire.glb" id="2_camp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/circle.png" id="3_circle"]
+[ext_resource type="Shader" path="res://assets/shaders/pixel_edges.gdshader" id="4_edges"]
+
+[sub_resource type="Environment" id="Env_night"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.28, 0.4, 1)
+ambient_light_energy = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.2, 0.16, 0.12, 1)
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector2(40, 40)
+
+[sub_resource type="ShaderMaterial" id="Mat_edges"]
+render_priority = 0
+shader = ExtResource("4_edges")
+shader_parameter/depth_threshold = 0.1
+
+[sub_resource type="QuadMesh" id="Mesh_quad"]
+material = SubResource("Mat_edges")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="G_fire"]
+offsets = PackedFloat32Array(0, 0.12, 0.3, 0.5, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 0.9, 0.3, 0.8, 1, 0.5, 0.1, 0.6, 0.85, 0.15, 0.05, 0.4, 0.3, 0.27, 0.27, 0.15, 0.2, 0.2, 0.2, 0)
+
+[sub_resource type="Gradient" id="G_spark"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.5, 0.1, 1, 0.8, 0.15, 0.05, 0)
+
+[node name="Fire" type="Node"]
+script = ExtResource("1_fire")
+
+[node name="Container" type="SubViewportContainer" parent="."]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+stretch = true
+stretch_shrink = 6
+
+[node name="SubViewport" type="SubViewport" parent="Container"]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Container/SubViewport"]
+environment = SubResource("Env_night")
+
+[node name="Camera3D" type="Camera3D" parent="Container/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0, 1.4, 3.6)
+fov = 50.0
+
+[node name="PostQuad" type="MeshInstance3D" parent="Container/SubViewport/Camera3D"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("Mesh_quad")
+
+[node name="FireLight" type="OmniLight3D" parent="Container/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 6.0
+
+[node name="Campfire" parent="Container/SubViewport" instance=ExtResource("2_camp")]
+
+[node name="Ground" type="MeshInstance3D" parent="Container/SubViewport"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Fx" type="Node2D" parent="Container/SubViewport"]
+scale = Vector2(0.16666667, 0.16666667)
+
+[node name="Flame" type="CPUParticles2D" parent="Container/SubViewport/Fx"]
+material = SubResource("Mat_add")
+amount = 500
+lifetime = 2.0
+local_coords = true
+randomness = 0.5
+texture = ExtResource("3_circle")
+emission_shape = 1
+emission_sphere_radius = 80.0
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -320)
+initial_velocity_min = 40.0
+initial_velocity_max = 120.0
+damping_min = 20.0
+damping_max = 40.0
+radial_accel_min = -220.0
+radial_accel_max = -160.0
+scale_amount_min = 0.2
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_shrink")
+color_ramp = SubResource("G_fire")
+
+[node name="Sparks" type="CPUParticles2D" parent="Container/SubViewport/Fx"]
+material = SubResource("Mat_add")
+position = Vector2(0, -20)
+amount = 40
+lifetime = 1.6
+local_coords = true
+randomness = 0.8
+texture = ExtResource("3_circle")
+emission_shape = 1
+emission_sphere_radius = 50.0
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -60)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+scale_amount_min = 0.1
+scale_amount_max = 0.16
+color_ramp = SubResource("G_spark")
