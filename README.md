@@ -37,7 +37,7 @@ Claude Code 활용을 공부하며 만든 Godot 4.7 이펙트 모음입니다.
 - 물: 멈춘 화면만 확인했고 움직임은 확인하지 않았다고 적었습니다. ([8장](docs/WATER_SCENE.md))
 
 **4. 프로젝트 지침 파일 쓰기**
-작업 규칙을 `CLAUDE.md`에 두고, 개인 경로와 이 폴더에만 해당하는 예외는 git에 올리지 않는 `CLAUDE.local.md`로 나눴습니다. `CLAUDE.md`는 다른 Godot 프로젝트에서 쓰던 규칙을 가져온 것이라, 기획서나 gdUnit4 테스트처럼 이 저장소에 없는 항목도 들어 있습니다.
+구조, 작업 순서, 화면 확인 방법을 [`CLAUDE.md`](CLAUDE.md)에 적어 두면 Claude Code가 세션마다 읽고 따릅니다. 이 PC에만 해당하는 경로는 git에 올리지 않는 `CLAUDE.local.md`로 나눴습니다.
 
 ## 실행
 
